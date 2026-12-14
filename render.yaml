@@ -4,8 +4,9 @@ services:
     runtime: node
     region: singapore
     plan: free
-    buildCommand: npm install --omit=dev
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
         value: production
@@ -17,3 +18,10 @@ services:
         generateValue: true
       - key: ADMIN_PASSWORD
         generateValue: true
+
+databases:
+  - name: lereng-rinjani-orders
+    databaseName: lereng_rinjani
+    user: lereng
+    region: singapore
+    plan: free
